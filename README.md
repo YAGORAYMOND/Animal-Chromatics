@@ -30,15 +30,19 @@ While reviewing the verification images it became obvious that the results neede
 Here you can find some examples of images whose palette is not passing the visual inspections. The main causes are:
 
 A) Wrong segmentation:
+
 <img width="460" height="194" alt="image" src="https://github.com/user-attachments/assets/ebeb75df-8f97-4972-8c35-6b41ae7302ad" />
 
 B) Animal framed too small in the image:
+
 <img width="460" height="194" alt="image" src="https://github.com/user-attachments/assets/1c085f55-9f73-44dd-8de4-82eb0691e81b" />
 
 C) Original image in greyscale:
+
 <img width="460" height="194" alt="image" src="https://github.com/user-attachments/assets/63b101d5-5057-4605-8a5b-6004399397e7" />
 
 D) White balance missadjustment:
+
 <img width="460" height="194" alt="image" src="https://github.com/user-attachments/assets/47f2767e-8cb6-48f4-81af-21f9ab1ad0fb" />
 
 
