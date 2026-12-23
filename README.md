@@ -75,8 +75,18 @@ This research group provides a dataset (*w2c.txt*) containing discrete RGB value
 
 ****Note:** Both visualisations use exactly the same RGB data. Although the first version appears considerably darker, no colour values have changed. This difference in visual perception results solely from the grouping and ordering of the colours.* 
 
+This script input is the dataset "animal_features_wt_colors.csv". We add a column named "color_names" that contains a list of the color categories for each color in the palet for each animal. We export the result in a new dataset named "animal_features_wt_color_names.csv".
+
 ## Visualization:
 Visualization has been conducted in p5.js.
+
+The visualization departs from the processed dataset "animal_features_wt_color_names.csv".
+First we do a subset according to the parameters required for representation `subset_discrete()` or `subset_continuous()`.
+Then each entry is processed to extract each color (the atomic unit of representation) and its atributes (animal_name, rgb value, % color, color category) in `distribution()`. Subsequently `order_colors()` arranges these colors according to its color category and its luminosity (within each color category). Then we have a function `draw_group()` that draws each group according to the variable that we are grouping with. `distribute_discrete_blocks()` and `distirbute_continuous_blocks()` places the different group blocks in the canvas. This is the main flow of the visualization, there are other additional functions for drawing legends, masking, interactions, selecting.
+
+The result can be seen here:
+
+**LINK!**
 
 
 ## References
