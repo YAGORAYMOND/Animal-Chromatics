@@ -22,6 +22,7 @@ Subsequently, the images with removed background are processed with clustering a
 
 Example of a verification image (left: segmented animal, right: calculated pallete)
 <img width="563" height="235" alt="image" src="https://github.com/user-attachments/assets/003c630d-33cb-4f8f-9583-55f8120ae80d" />
+<img width="940" height="375" alt="image" src="https://github.com/user-attachments/assets/6a82c3d4-690d-4532-94b3-62707139f25a" />
 
 ### STEP 4: Manual validation and filtering of the extracted palettes
 While reviewing the verification images it became obvious that the results needed a visual validation. Therefore, the script `STEP4_image_filtering.py` was created to coordinate this process. When this script is first run, a folder called "verif_pending" is created with first images of each specie. You then need to manually inspect the images and delete from this folder the files that do not meet requirements (based on your human eye). Once all the images have been reviewed, execute the script again an the images will be transfered to "verif_accepted" folder. Additionally the "Verif_pending" folder will be filled again with more images of the same species as the rejected images, if any available. Repeat this process of verificaton and execution untill no more new images appear in "verif_pending". A csv called "registro_eliminadas_manualmente.csv" is created to track the process. Additionally, a new column is created in "animal_features_wt_colors.csv" named "seleccionados" with a True if the image has been selected and a False otherwhise.
