@@ -59,20 +59,21 @@ In this image you can see a preliminary result to get an idea:
 
 <img width="658" height="409" alt="image" src="https://github.com/user-attachments/assets/b33e5d46-ce65-4fb6-8c08-a82338d94b87" />
 
-The new approach consisted of processing each colour individually, grouping colours by category and sorting them by luminosity within each group. To do this, we needed to assign a colour name (color_label) to each RGB value in the dataset. In a first iteration, we found an article describing 11 basic colour names and their corresponding RGB values [1]. We then tried to classify each colour by assigning it to the nearest reference RGB value (similar to the assignment step in k-means). However, the results were rather disappointing.
+The new approach consisted of processing each colour individually, grouping colours by category and sorting them by luminosity within each group. To do this, we needed to assign a colour name (color_label) to each RGB value in the dataset. In a first iteration, we found an article describing 11 basic colour names and their corresponding RGB values [1]. We then tried to classify each colour by assigning it to the nearest reference RGB value (similar to the assignment step in k-means). However, the results were rather disappointing. In this iamge you can see how the arangement is not perfect and some dark blues and dark greens, are labeled as black or grey.
 
 <img width="470" height="244" alt="image" src="https://github.com/user-attachments/assets/fd4f1938-da93-4128-b00b-200c87cb7ba2" />
 
 
-In a second iteration, we found a completely different approach. A research group that had done the work of classifying RGB colors based on Google Images clasification, as you can see in this image, the palette segmentation into the color labels ( )is not homogeneous like you would obtain with nearest neigbours but resembles more to the human color perception [2]
+In a second iteration, we found a completely different approach. A research group that had done the work of classifying RGB colors based on PLSA algorythm classification fo images labeled by Google Images searches. As you can see in this image, the palette segmentation into the color labels is not homogeneous like you would obtain with nearest neigbours but resembles more to the human color perception [2]
 
 <img width="846" height="231" alt="image" src="https://github.com/user-attachments/assets/e65820d1-37f1-4d06-a566-9e72a5dfd0c6" />
 Figure. Adapted from [2] (Fig. 8)
 
-After using this link to conduct
+This research group provides a dataset (*w2c.txt*) of RGB-reduced colors and their probabilities to belong to the different color labels (https://thoth.inrialpes.fr/people/vandeweijer/color_names.html). After aplying this to the colors in my dataset and selecting for each RGB the most probable color label, the result of the arangement is way more convincing:
 
-<img width="1552" height="397" alt="image" src="https://github.com/user-attachments/assets/955af1a3-668f-4b06-bfc4-c5f5d43a96d3" />
+<img width="1562" height="393" alt="image" src="https://github.com/user-attachments/assets/18137932-8352-4a8d-b561-906699ac13e2" />
 
+****Note:** This image and the previous one correspond to the same data, the first one appears way darker, is a matter of arrangement and perception.* 
 
 ## Visualization:
 Visualization has been conducted in p5.js.
