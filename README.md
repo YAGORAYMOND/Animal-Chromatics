@@ -6,11 +6,15 @@ The data was obtainde from Animal Diversity Web (https://animaldiversity.org/) i
 
 ## Data processing:
 
+
+
 ### STEP1: Extraction of animal characteristics from ADW HTML files
 The script `STEP1_database_creator_from_htmls.py` takes the html file of the result a query from Quaardavark query tool (https://animaldiversity.ummz.umich.edu/quaardvark/) and extracts the table information toguether with the images. The output is a CSV “animal_features.csv”  and a folder “animal_photos” containing the images of the species.
 
 ### STEP2: Cleaning and restructuring of the dataset
 The dataset resulting from step 1 contains 88 extracted columns with unfolded categories with values Yes or empy. In the scrpit `STEP2_database_processing.py`, these colums are colapsed into 32 colums with mainly categorical variables. Additionally a column with stablishing a score for  processing priority is calculated (in case processing priorisaiton is needed). The result is saved in anew CSV: “animal_features_filtered.csv”  
+
+
 
 ### STEP3: Background removal and extraction of colour palettes
 This script `STEP3_image_processing.py` opens the images listed on “animal_features_filtered.csv” (column image_path contains its path) and applies the rembg algorithm (https://github.com/danielgatis/rembg) to remove the images background. The resulting images are stored in a folder named “animal_photos_no_bkg”.
@@ -25,6 +29,8 @@ Example of a verification image (left: segmented animal, right: calculated palle
 
 <img width="563" height="235" alt="image" src="https://github.com/user-attachments/assets/003c630d-33cb-4f8f-9583-55f8120ae80d" />
 <img width="563" height="235" alt="image" src="https://github.com/user-attachments/assets/6a82c3d4-690d-4532-94b3-62707139f25a" />
+
+
 
 ### STEP 4: Manual validation and filtering of the extracted palettes
 While reviewing the verification images it became obvious that the results needed a visual validation. Therefore, the script `STEP4_image_filtering.py` was created to coordinate this process. When this script is first run, a folder called "verif_pending" is created with first images of each specie. You then need to manually inspect the images and delete from this folder the files that do not meet requirements (based on your human eye). Once all the images have been reviewed, execute the script again an the images will be transfered to "verif_accepted" folder. Additionally the "Verif_pending" folder will be filled again with more images of the same species as the rejected images, if any available. Repeat this process of verificaton and execution untill no more new images appear in "verif_pending". A csv called "registro_eliminadas_manualmente.csv" is created to track the process. Additionally, a new column is created in "animal_features_wt_colors.csv" named "seleccionados" with a True if the image has been selected and a False otherwhise.
@@ -46,5 +52,19 @@ C) Original image in greyscale:
 D) White balance missadjustment:
 
 <img width="460" height="194" alt="image" src="https://github.com/user-attachments/assets/47f2767e-8cb6-48f4-81af-21f9ab1ad0fb" />
+
+
+
+### STEP 5: Adding a color name label to each color to group them in the visualization
+While conducting the visualization preaparation, I noticed that it was required to separe the color palette extracted for each animal otherwhise the outcome was pure noise, impossible to analyse and draw conclusions out of it. 
+In this image you can see a preliminary result to get an idea:
+
+<img width="940" height="585" alt="image" src="https://github.com/user-attachments/assets/b33e5d46-ce65-4fb6-8c08-a82338d94b87" />
+
+
+
+## References
+
+[1] 
 
 
