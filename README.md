@@ -63,11 +63,14 @@ The new approach consisted of processing each colour individually, grouping colo
 
 In a second iteration, we found a completely different approach. A research group that had done the work of classifying 
 
+<img width="846" height="231" alt="image" src="https://github.com/user-attachments/assets/e65820d1-37f1-4d06-a566-9e72a5dfd0c6" />
+Figure. Adapted from [2] (Fig. 8)
+
+
 ## Visualization:
 Visualization has been conducted in p5.js.
 
-<img width="846" height="231" alt="image" src="https://github.com/user-attachments/assets/e65820d1-37f1-4d06-a566-9e72a5dfd0c6" />
-Figure. Adapted from [2] (Fig. 8)
+
 ## References
 
 [1] Dini, S., Ludovico, L. A., Rizzi, A., Sarti, B., & Valero Gisbert, M. J. (2023, November). A web platform to investigate the relationship between sounds, colors and emotions. In International Conference on Computer-Human Interaction Research and Applications (pp. 244-257). Cham: Springer Nature Switzerland.
