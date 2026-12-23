@@ -61,6 +61,9 @@ In this image you can see a preliminary result to get an idea:
 
 The new approach consisted of processing each colour individually, grouping colours by category and sorting them by luminosity within each group. To do this, we needed to assign a colour name (color_label) to each RGB value in the dataset. In a first iteration, we found an article describing 11 basic colour names and their corresponding RGB values [1]. We then tried to classify each colour by assigning it to the nearest reference RGB value (similar to the assignment step in k-means). However, the results were rather disappointing.
 
+<img width="940" height="489" alt="image" src="https://github.com/user-attachments/assets/fd4f1938-da93-4128-b00b-200c87cb7ba2" />
+
+
 In a second iteration, we found a completely different approach. A research group that had done the work of classifying RGB colors based on Google Images clasification, as you can see in this image, the palette segmentation into the color labels ( )is not homogeneous like you would obtain with nearest neigbours but resembles more to the human color perception [2]
 
 <img width="846" height="231" alt="image" src="https://github.com/user-attachments/assets/e65820d1-37f1-4d06-a566-9e72a5dfd0c6" />
