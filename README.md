@@ -70,7 +70,9 @@ In a second iteration, we found a completely different approach. A research grou
 Figure. Adapted from [2] (Fig. 8)
 
 After using this link to conduct
-<img width="3295" height="1641" alt="image" src="https://github.com/user-attachments/assets/f3d95bf7-b348-42d7-b3ec-f3e33f3076a0" />
+
+<img width="1552" height="397" alt="image" src="https://github.com/user-attachments/assets/955af1a3-668f-4b06-bfc4-c5f5d43a96d3" />
+
 
 ## Visualization:
 Visualization has been conducted in p5.js.
