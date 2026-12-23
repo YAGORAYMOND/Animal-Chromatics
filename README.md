@@ -6,8 +6,6 @@ The data was obtainde from Animal Diversity Web (https://animaldiversity.org/) i
 
 ## Data processing:
 
-
-
 ### STEP1: Extraction of animal characteristics from ADW HTML files
 The script `STEP1_database_creator_from_htmls.py` takes the html file of the result a query from Quaardavark query tool (https://animaldiversity.ummz.umich.edu/quaardvark/) and extracts the table information toguether with the images. The output is a CSV “animal_features.csv”  and a folder “animal_photos” containing the images of the species.
 
@@ -64,6 +62,10 @@ In this image you can see a preliminary result to get an idea:
 The new approach consisted of processing each colour individually, grouping colours by category and sorting them by luminosity within each group. To do this, we needed to assign a colour name (color_label) to each RGB value in the dataset. In a first iteration, we found an article describing 11 basic colour names and their corresponding RGB values [1]. We then tried to classify each colour by assigning it to the nearest reference RGB value (similar to the assignment step in k-means). However, the results were rather disappointing.
 
 In a second iteration, we found a completely different approach. A research group that had done the work of classifying 
+
+## Visualization:
+Visualization has been conducted in p5.js.
+
 
 ## References
 
