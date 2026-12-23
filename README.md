@@ -88,6 +88,10 @@ The result can be seen here:
 
 **LINK!**
 
+## Interesting findings:
+
+Add insights/findings once we can explore the visualizations and screenshots.
+
 
 ## References
 
