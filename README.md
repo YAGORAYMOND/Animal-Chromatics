@@ -57,11 +57,11 @@ D) White balance missadjustment:
 While working on the visualization, the need to separe the color palette extracted for each animal became obvious. Otherwhise the outcome was pure noise, impossible to analyse and draw conclusions out of it. Therefore, the script `STEP5_color_naming.py` was created to conduct this process.
 In this image you can see a preliminary result to get an idea:
 
-<img width="329" height="204" alt="image" src="https://github.com/user-attachments/assets/b33e5d46-ce65-4fb6-8c08-a82338d94b87" />
+<img width="658" height="409" alt="image" src="https://github.com/user-attachments/assets/b33e5d46-ce65-4fb6-8c08-a82338d94b87" />
 
 The new approach consisted of processing each colour individually, grouping colours by category and sorting them by luminosity within each group. To do this, we needed to assign a colour name (color_label) to each RGB value in the dataset. In a first iteration, we found an article describing 11 basic colour names and their corresponding RGB values [1]. We then tried to classify each colour by assigning it to the nearest reference RGB value (similar to the assignment step in k-means). However, the results were rather disappointing.
 
-<img width="940" height="489" alt="image" src="https://github.com/user-attachments/assets/fd4f1938-da93-4128-b00b-200c87cb7ba2" />
+<img width="470" height="244" alt="image" src="https://github.com/user-attachments/assets/fd4f1938-da93-4128-b00b-200c87cb7ba2" />
 
 
 In a second iteration, we found a completely different approach. A research group that had done the work of classifying RGB colors based on Google Images clasification, as you can see in this image, the palette segmentation into the color labels ( )is not homogeneous like you would obtain with nearest neigbours but resembles more to the human color perception [2]
