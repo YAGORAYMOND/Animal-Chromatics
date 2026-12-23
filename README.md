@@ -56,10 +56,10 @@ D) White balance missadjustment:
 
 
 ### STEP 5: Adding a color name label to each color to group them in the visualization
-While conducting the visualization preaparation, I noticed that it was required to separe the color palette extracted for each animal otherwhise the outcome was pure noise, impossible to analyse and draw conclusions out of it. 
-In this image you can see a preliminary result to get an idea:
+While working on the visualization, the need to separe the color palette extracted for each animal became obvious. Otherwhise the outcome was pure noise, impossible to analyse and draw conclusions out of it. 
+In this image you can see a preliminary result to have an idea:
 
-<img width="940" height="585" alt="image" src="https://github.com/user-attachments/assets/b33e5d46-ce65-4fb6-8c08-a82338d94b87" />
+<img width="658" height="409" alt="image" src="https://github.com/user-attachments/assets/b33e5d46-ce65-4fb6-8c08-a82338d94b87" />
 
 
 
