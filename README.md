@@ -64,7 +64,7 @@ The new approach consisted of processing each colour individually, grouping colo
 <img width="470" height="244" alt="image" src="https://github.com/user-attachments/assets/fd4f1938-da93-4128-b00b-200c87cb7ba2" />
 
 
-In a second iteration, we found a completely different approach. A research group that had done the work of classifying RGB colors based on PLSA algorythm classification fo images labeled by Google Images searches. As you can see in this image, the palette segmentation into the color labels is not homogeneous like you would obtain with nearest neigbours but resembles more to the human color perception [2]
+In a second iteration, we found a completely different approach. A research group that had done the work of classifying RGB colors using PLSA classification model trained with images labeled by Google Images searches. As you can see in this image, the boundaries between colour categories are no longer defined by distances to fixed RGB centroids and more closely resemble human colour perception [2]
 
 <img width="846" height="231" alt="image" src="https://github.com/user-attachments/assets/e65820d1-37f1-4d06-a566-9e72a5dfd0c6" />
 Figure. Adapted from [2] (Fig. 8)
