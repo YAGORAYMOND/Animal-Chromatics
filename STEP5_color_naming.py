@@ -1,5 +1,5 @@
 ################################################################################################
-# STEP 5 - CREAR UNA COLUMNA ADICIONAL SOBRE animal_features_wt_colors.csv CON ETIQUETAS DE COLOR DE CADA COLOR
+# CREAR UNA COLUMNA ADICIONAL SOBRE animal_features_wt_colors.csv CON ETIQUETAS DE COLOR DE CADA COLOR
 ################################################################################################
 
 
@@ -189,6 +189,21 @@ for animal_palette in animal_features["color"]:
     
 #Añado la lista calculaca como nueva columna al dataset
 animal_features["color_names"] = lista_color_names
+
+
+
+
+
+
+################################################################################################
+# SIDE TOPIC:
+################################################################################################
+# Copio los valores de elevacion a la nueva columna
+animal_features["elevation_depth_avg_m"] = animal_features["elevation_average_m"]
+
+# Relleno los NaN con los valores negativos de profundidad
+animal_features["elevation_depth_avg_m"] = animal_features["elevation_depth_avg_m"].fillna(-animal_features["depth_average_m"])
+
 
 #Guardo el resultado como CSV
 animal_features.to_csv("animal_features_wt_color_names.csv", index=False)
