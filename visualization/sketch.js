@@ -740,6 +740,14 @@ function draw_color_legend(
     //lo busco en la constante (diccionario) inicial que tiene el RGB asociado a cada nombre de colror
     fill(color(reference_colors[nombre_color]))
 
+    //Añado borde gris al color blanco para distinguirlo del fondo
+    if(nombre_color === "white"){
+      stroke(0.7);
+      strokeWeight(0.5);
+    }else{
+      noStroke();
+    }
+
     //Dibujo un rectangulo de este color, 
     // -ancho: 30% de la celda (trial and error)
     // -inicio x: lo pongo centro -15% w para que este centrado (arbitrario en funcion del ancho)  
@@ -1058,12 +1066,23 @@ function distribute_blocks_continuous(
     
     
     //4.4. Llamo la función draw_group() con todo lo calculado (Representar cada ventana):
-    draw_group(
+    let coordenadas_color = draw_group(
       ordered_colors,
       x, y,
       ventana_w, ventana_h,
       1 //n_color_cols
       )
+
+
+    //4.5. EXTRA: aprovecho para guardar las coorednadas de grupo en cada color
+    //Solo para el filtro de identificación de posición de mouse en bloque por eficiencia
+    coordenadas_grupos.push({
+      x: x,
+      y: y,
+      w: ventana_w,
+      h: ventana_h,
+      fragmentos: coordenadas_color
+    });
   }
 
   
@@ -1291,7 +1310,8 @@ function controles_visu(){
 
   //0. DEFINIR POISICIONES DE CONTROLES
   let x = width*margen_left_pg;
-  let y = windowHeight*0.12; //12% de arriba, justo debajo titulo (ajustado prueva error)
+  let y = windowHeight*0.13; //13% de arriba, justo debajo titulo (ajustado prueva error)
+  
   //adaptamos a caso con pantalla (header baja mas)
   if(width<760){y=windowHeight*0.18}
 
@@ -1327,7 +1347,7 @@ function controles_visu(){
   
   //1.2. Dimensionar y Posicionar el selector
   //dimensionar
-  let selector_w = 150; //Ancho en px, trial and error para que quepan los nombres
+  let selector_w = 190; //Ancho en px, trial and error para que quepan los nombres
   selector.style("width", selector_w + "px");
   //posicionar
   selector.position(x, y);
@@ -1593,19 +1613,55 @@ async function animal_info(fragmento){
   // https://p5js.org/reference/p5/loadImage/
   img = await loadImage(url_foto)
 
+  //aqui teniamos un problema, que se acumulaban las fotos sbre las que pasabamos
+  //pongo un if mirando que concida el fragmento con el activo, para que si pasados
+  //el tiempo q tarda en cargar la imagen ya no estamos alli, no haga la representación
+  //Compruebo que el cursor sigue sobre el mismo fragmento
+  if(fragmento !== fragmento_activo){
+    return;
+  }
   
   //3. Representar imagen:
   //3.1. Dimensiones y posición (TEST)
-  let x = 100;
-  let y = 200;
+
   let foto_w = 1000/3;
   let foto_h = 400/3;
+  let cuadro_w = foto_w+10;
+  let cuadro_h = foto_h+60;
+  let margen = 15;
+
+  //por defecto hago aparecer la info a la rececha del cursor
+  let x = mouseX + margen;
+  let y = mouseY;
+
+  //si no cabe modifico X para que salga a la izq
+  if(x + foto_w + 10 > width){
+    x = mouseX - margen - foto_w - 10;
+  }
+
+  //Si tampoco cabe a la izquierda, debajo del cursor
+  if(x < 0){
+    x = (width-cuadro_w)/2; //centrado en el canvas
+    y = mouseY + margen;
+  
+    //Si tampoco cabe debajo, encima
+    if(y + cuadro_h > height){
+      y = mouseY - margen - cuadro_h;
+    }
+  }else{
+    //Evito que salga por debajo del canvas
+    if(y + cuadro_h > height){
+      y = height - cuadro_h;
+    }
+  }
+
+  
 
   //3.2. Cuadrado de fondo blanco informativo:
   push(); 
   stroke(0.7);//reborde gris
   fill(1); //relleno blanco
-  rect(x, y, foto_w+10, foto_h+60, 4); //redondeado r=8px
+  rect(x, y, foto_w+10, foto_h+50, 4); //redondeado r=8px
 
 
   //3.3. Nombre del color al que pertenece y su porcentaje relativo (dentro el animal)
@@ -1636,10 +1692,6 @@ async function animal_info(fragmento){
   textSize(16); 
   textAlign(LEFT, CENTER);
   textStyle(ITALIC); //cursiva
-  //considero nombres largos añadiendo un brake
-  if(x+10+textWidth(nombre_animal) > color_x-10){
-    nombre_animal = nombre_animal.replace(" ", "\n")
-  };
   //representar nombre
   text(nombre_animal, x+10, y+20); //dibujar nombre animal
 
@@ -1647,7 +1699,7 @@ async function animal_info(fragmento){
   //3.5. dibujar imagen en la posición indicada
   // https://p5js.org/reference/p5/loadImage/
   image(img, 
-       x, y+50, //posición x cuadro, y bajada 30px
+       x, y+38, //posición x cuadro, y bajada 30px
        foto_w, foto_h //dimensiones de la foto (de momento uso las originales de la foto)
        );
   pop();
@@ -1759,8 +1811,8 @@ function mouseMoved(){
     }else if(fragmento_activo !== null){
       animal_info(fragmento_activo); //cambio animal info a la nueva
     }
+  }
 }
-
 
 
 
