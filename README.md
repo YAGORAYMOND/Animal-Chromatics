@@ -1,8 +1,10 @@
 # Animal-Chromatics
 A data visualisation project exploring the colour palettes of animal species and their relationship with the characteristics documented in Animal Diversity Web (ADW)
+
 <br>
 https://yagoraymond.github.io/Animal-Chromatics/visualization/
 <br>
+
 ## Dataset
 The data was obtainde from Animal Diversity Web (https://animaldiversity.org/) including the animal characteristics considered relevant for this study toguether with their images for the extraction of its characteristic color palettes.
 
