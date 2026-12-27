@@ -67,7 +67,7 @@ The new approach consisted of processing each colour individually, grouping colo
 In a second iteration, we found a completely different approach. A research group that had done the work of classifying RGB colors using PLSA classification model trained with images labeled by Google Images searches. As you can see in this image, the boundaries between colour categories are no longer defined by distances to fixed RGB centroids and more closely resemble human colour perception [2]
 
 <img width="846" height="231" alt="image" src="https://github.com/user-attachments/assets/e65820d1-37f1-4d06-a566-9e72a5dfd0c6" />
-*Figure. Adapted from [2] (Fig. 8)*
+*Figure. Boundaries of the eleven basic color categories represented on the Munsell color chart. Adapted from [2] (Fig. 8)*
 
 This research group provides a dataset (*w2c.txt*) containing discrete RGB values (32.768 combiantions) and their probabilities to belong to the different color categories (https://thoth.inrialpes.fr/people/vandeweijer/color_names.html). After aplying the same discretization to the colors in my dataset and selecting for each RGB the most probable color label from the table, the resulting arangement is much more convincing:
 
