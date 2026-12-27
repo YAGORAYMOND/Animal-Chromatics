@@ -107,7 +107,7 @@ Visualization has been conducted in p5.js. The visualization departs from the pr
 - `dibujar_titulo_creditos()`: Displays the title, subtitle, data source and licence.
 - `setup()`: Initializes the canvas, loads the dataset and generates the initial visualization.
 
-The result can be seen here: **LINK**.
+The result can be seen here: https://yagoraymond.github.io/Animal-Chromatics/visualization/
 
 
 ## Interesting findings:
