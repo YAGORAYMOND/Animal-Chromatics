@@ -73,7 +73,7 @@ This research group provides a dataset (*w2c.txt*) containing discrete RGB value
 
 <img width="1562" height="393" alt="image" src="https://github.com/user-attachments/assets/18137932-8352-4a8d-b561-906699ac13e2" />
 
-****Note:** Both visualisations use exactly the same RGB data. Although the first version appears considerably darker, no colour values have changed. This difference in visual perception results solely from the grouping and ordering of the colours.* 
+****Note:** Both visualisations use exactly the same RGB data.* 
 
 This script input is the dataset "animal_features_wt_colors.csv". We add a column named "color_names" that contains a list of the color categories for each color in the palet for each animal. We export the result in a new dataset named "animal_features_wt_color_names.csv".
 
