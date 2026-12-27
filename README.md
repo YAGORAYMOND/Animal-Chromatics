@@ -78,15 +78,37 @@ This research group provides a dataset (*w2c.txt*) containing discrete RGB value
 This script input is the dataset "animal_features_wt_colors.csv". We add a column named "color_names" that contains a list of the color categories for each color in the palet for each animal. We export the result in a new dataset named "animal_features_wt_color_names.csv".
 
 ## Visualization:
-Visualization has been conducted in p5.js.
+Visualization has been conducted in p5.js. The visualization departs from the processed dataset `animal_features_wt_color_names.csv`. The main functions are:
 
-The visualization departs from the processed dataset "animal_features_wt_color_names.csv".
-First we do a subset according to the parameters required for representation `subset_discrete()` or `subset_continuous()`.
-Then each entry is processed to extract each color (the atomic unit of representation) and its atributes (animal_name, rgb value, % color, color category) in `distribution()`. Subsequently `order_colors()` arranges these colors according to its color category and its luminosity (within each color category). Then we have a function `draw_group()` that draws each group according to the variable that we are grouping with. `distribute_discrete_blocks()` and `distirbute_continuous_blocks()` places the different group blocks in the canvas. This is the main flow of the visualization, there are other additional functions for drawing legends, masking, interactions, selecting.
+### Data processing and representation
 
-The result can be seen here:
+- `subset_discrete()`: Groups animals according to the selected categorical variable.
+- `subset_continuous()`: Groups animals into sliding windows according to the selected continuous variable.
+- `distribution()`: Extracts each colour fragment (the atomic unit of representation) and its attributes: animal index, RGB values, percentage and colour category.
+- `order_colors()`: Sorts colour fragments by colour category and luminosity, and calculates the percentage of each colour category.
+- `draw_group()`: Draws the colour fragments proportionally to their contribution and stores their coordinates and metadata.
+- `distribute_blocks_discrete()`: Calculates the dimensions and positions of categorical groups and draws them.
+- `distribute_blocks_continuous()`: Distributes and draws the sliding windows along the continuous axis.
+- `draw_color_legend()`: Displays the colour categories and their percentages.
+- `draw_histograma()`: Displays the number of animals in each sliding window.
 
-**LINK!**
+### Controls and interactions
+
+- `controles_visu()`: Creates the variable selector and animal group checkboxes.
+- `actualizar_grupos_checkbox()`: Updates the list of selected animal groups.
+- `actualizar_visu()`: Updates the visualization according to the current selection and stores a copy of the canvas.
+- `masking_color()`: Highlights a selected colour category by masking the remaining colour fragments.
+- `animal_info()`: Retrieves and displays the selected animal's image, scientific name, colour and percentage.
+- `mouseMoved()`: Detects the cursor position and triggers the corresponding interaction when the selected colour or fragment changes.
+- `windowResized()`: Adapts the visualization and controls to changes in screen dimensions.
+
+### Additional functions
+
+- `dibujar_titulo_creditos()`: Displays the title, subtitle, data source and licence.
+- `setup()`: Initializes the canvas, loads the dataset and generates the initial visualization.
+
+The result can be seen here: **LINK**.
+
 
 ## Interesting findings:
 
