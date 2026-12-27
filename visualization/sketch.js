@@ -1856,8 +1856,8 @@ async function setup() {
   // animal_info("Abaeis_nicippe_6")
   
   // TEST animal_info(fragmento)
-  let fragmento_test = coordenadas_grupos[0].fragmentos[0];
-  animal_info(fragmento_test);
+  // let fragmento_test = coordenadas_grupos[0].fragmentos[0];
+  // animal_info(fragmento_test);
 
 
 
@@ -1874,7 +1874,7 @@ async function setup() {
 // [x] variables continues
 // [x] posar titol i credits (fuente)
 // [x] interaccións1: selecció arees de %
-// [] interaccions2: seleccio cuadrat q aparegui la foto de l'animal, nom i color
+// [x] interaccions2: seleccio cuadrat q aparegui la foto de l'animal, nom i color
 // [x] botons1: selector animals
 // [x] botons2: selector categories a representar
 // [x] implementar function windowResized() amb temps d'espera pq no carregui a cada canvi i peti
