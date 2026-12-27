@@ -1,6 +1,8 @@
 # Animal-Chromatics
 A data visualisation project exploring the colour palettes of animal species and their relationship with the characteristics documented in Animal Diversity Web (ADW)
-
+<br>
+https://yagoraymond.github.io/Animal-Chromatics/visualization/
+<br>
 ## Dataset
 The data was obtainde from Animal Diversity Web (https://animaldiversity.org/) including the animal characteristics considered relevant for this study toguether with their images for the extraction of its characteristic color palettes.
 
@@ -107,9 +109,6 @@ Visualization has been conducted in p5.js. The visualization departs from the pr
 
 - `dibujar_titulo_creditos()`: Displays the title, subtitle, data source and licence.
 - `setup()`: Initializes the canvas, loads the dataset and generates the initial visualization.
-
-The result can be seen here: https://yagoraymond.github.io/Animal-Chromatics/visualization/
-
 
 ## Interesting findings:
 
