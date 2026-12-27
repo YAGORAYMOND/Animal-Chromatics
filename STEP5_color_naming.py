@@ -192,9 +192,6 @@ animal_features["color_names"] = lista_color_names
 
 
 
-
-
-
 ################################################################################################
 # SIDE TOPIC:
 ################################################################################################
@@ -205,5 +202,19 @@ animal_features["elevation_depth_avg_m"] = animal_features["elevation_average_m"
 animal_features["elevation_depth_avg_m"] = animal_features["elevation_depth_avg_m"].fillna(-animal_features["depth_average_m"])
 
 
+
+################################################################################################
+# SIDE TOPIC 2:
+################################################################################################
+# Para ser mas eficientes y cargar menos entradas a p5.js, 
+# hago ya aqui limpieza y solo dejo en este df a exportar
+# las entradas seleccionadas (columna "selecctionados" == True)
+animal_features = animal_features[animal_features["seleccionados"] == True]
+
+
+
+################################################################################################
+# EXPORT
+################################################################################################
 #Guardo el resultado como CSV
 animal_features.to_csv("animal_features_wt_color_names.csv", index=False)
