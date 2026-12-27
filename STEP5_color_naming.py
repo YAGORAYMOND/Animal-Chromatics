@@ -211,7 +211,8 @@ animal_features["elevation_depth_avg_m"] = animal_features["elevation_depth_avg_
 # las entradas seleccionadas (columna "selecctionados" == True)
 animal_features = animal_features[animal_features["seleccionados"] == True]
 
-
+#*bonus: Elimino una imagen defectuosa que me pasó desapercibida en el proceso:
+animal_features = animal_features[animal_features["species"] != "Hippocampus zosterae"]
 
 ################################################################################################
 # EXPORT
