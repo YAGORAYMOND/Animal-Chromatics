@@ -213,6 +213,7 @@ animal_features = animal_features[animal_features["seleccionados"] == True]
 
 #*bonus: Elimino una imagen defectuosa que me pasó desapercibida en el proceso:
 animal_features = animal_features[animal_features["species"] != "Hippocampus zosterae"]
+animal_features = animal_features[animal_features["species"] != "Lycaon pictus"]
 
 ################################################################################################
 # EXPORT
