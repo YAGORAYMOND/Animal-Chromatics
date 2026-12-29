@@ -1845,12 +1845,14 @@ async function setup() {
   colorMode(RGB,1) //Modo de color RGB en % de 0 a 1 y no de 0 a 255 
   noStroke(); //evita lineas negras borde de los cuadrados
 
+  //Llamo a las 2 funciones principales que llaman a las otras, para que se genere la visualización
   actualizar_visu();
   controles_visu();
   
   ////////
-  //TESTS:
+  //TESTS: 
   ////////
+  //usado en el desarollo y check de las funciones, no lo borro por si hay que retestear algo.
   
   //TEST funcion distribution:
   // let test = distribution(df, [0, 1, 2]);
@@ -1910,9 +1912,6 @@ async function setup() {
   // TEST animal_info(fragmento)
   // let fragmento_test = coordenadas_grupos[0].fragmentos[0];
   // animal_info(fragmento_test);
-
-
-
 }
 
 
@@ -1931,9 +1930,9 @@ async function setup() {
 // [x] botons2: selector categories a representar
 // [x] implementar function windowResized() amb temps d'espera pq no carregui a cada canvi i peti
 // [x] adaptar a distribucions de pantalles mobils
-// [] optimitzar rendiment si es pot
-// [] adaptar a web
-// [] check de que tot funcioni
+// [x] optimitzar rendiment si es pot (es pot seguir optimitzant! pero amb lo de crear imatges i fer get ja he guanyat molt...) Ho dono per bo
+// [x] adaptar a web
+// [x] check de que tot funcioni
 // 
 
 
